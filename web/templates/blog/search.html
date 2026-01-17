@@ -1,0 +1,47 @@
+{{define "content"}}
+<div class="search-page">
+    <h1>Search</h1>
+    <form action="/search" method="get" class="search-form">
+        <input type="text" name="q" value="{{.Query}}" placeholder="Search posts..." class="search-input">
+        <button type="submit" class="btn btn-primary">Search</button>
+    </form>
+
+    {{if .Query}}
+    <h2>Search Results for "{{.Query}}"</h2>
+    
+    <div class="posts-grid">
+        {{if .Posts}}
+            {{range .Posts}}
+            <article class="post-card">
+                {{if .FeaturedImage}}
+                <img src="{{.FeaturedImage}}" alt="{{.Title}}" class="post-image">
+                {{end}}
+                <h3><a href="/post/{{.Slug}}">{{.Title}}</a></h3>
+                {{if .Excerpt}}
+                <p class="excerpt">{{.Excerpt}}</p>
+                {{end}}
+                <div class="post-meta">
+                    <span class="author">By {{.AuthorName}}</span>
+                    <span class="views">{{.ViewCount}} views</span>
+                </div>
+            </article>
+            {{end}}
+        {{else}}
+            <p>No posts found matching your search.</p>
+        {{end}}
+    </div>
+
+    {{if .Pagination}}
+    <div class="pagination">
+        {{if .Pagination.HasPrev}}
+        <a href="?q={{.Query}}&page={{.Pagination.PrevPage}}" class="btn">Previous</a>
+        {{end}}
+        <span>Page {{.Pagination.Page}} of {{.Pagination.TotalPages}}</span>
+        {{if .Pagination.HasNext}}
+        <a href="?q={{.Query}}&page={{.Pagination.NextPage}}" class="btn">Next</a>
+        {{end}}
+    </div>
+    {{end}}
+    {{end}}
+</div>
+{{end}}

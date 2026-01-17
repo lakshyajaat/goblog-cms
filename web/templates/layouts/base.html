@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{.Title}} - GoBlog</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="logo">GoBlog</a>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/search">Search</a></li>
+                {{if .User}}
+                <li><a href="/admin">Admin</a></li>
+                <li><a href="/admin/logout">Logout</a></li>
+                {{else}}
+                <li><a href="/admin/login">Login</a></li>
+                {{end}}
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        {{template "content" .}}
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 GoBlog. Built with Go and PostgreSQL.</p>
+        </div>
+    </footer>
+</body>
+</html>

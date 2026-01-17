@@ -1,0 +1,38 @@
+{{define "content"}}
+<div class="posts-grid">
+    {{if .Posts}}
+        {{range .Posts}}
+        <article class="post-card">
+            {{if .FeaturedImage}}
+            <img src="{{.FeaturedImage}}" alt="{{.Title}}" class="post-image">
+            {{end}}
+            <h2><a href="/post/{{.Slug}}">{{.Title}}</a></h2>
+            {{if .Excerpt}}
+            <p class="excerpt">{{.Excerpt}}</p>
+            {{end}}
+            <div class="post-meta">
+                <span class="author">By {{.AuthorName}}</span>
+                {{if .CategoryName}}
+                <span class="category">in {{.CategoryName}}</span>
+                {{end}}
+                <span class="views">{{.ViewCount}} views</span>
+            </div>
+        </article>
+        {{end}}
+    {{else}}
+        <p>No posts found.</p>
+    {{end}}
+</div>
+
+{{if .Pagination}}
+<div class="pagination">
+    {{if .Pagination.HasPrev}}
+    <a href="?page={{.Pagination.PrevPage}}" class="btn">Previous</a>
+    {{end}}
+    <span>Page {{.Pagination.Page}} of {{.Pagination.TotalPages}}</span>
+    {{if .Pagination.HasNext}}
+    <a href="?page={{.Pagination.NextPage}}" class="btn">Next</a>
+    {{end}}
+</div>
+{{end}}
+{{end}}

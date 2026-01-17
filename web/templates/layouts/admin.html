@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{.Title}} - Admin Panel</title>
+    <link rel="stylesheet" href="/static/css/admin.css">
+</head>
+<body>
+    <div class="admin-container">
+        <aside class="admin-sidebar">
+            <h2>GoBlog Admin</h2>
+            <nav>
+                <ul>
+                    <li><a href="/admin">Dashboard</a></li>
+                    <li><a href="/admin/posts">Posts</a></li>
+                    <li><a href="/admin/pages">Pages</a></li>
+                    <li><a href="/admin/categories">Categories</a></li>
+                    <li><a href="/admin/tags">Tags</a></li>
+                    {{if .User}}{{if .User.IsAdmin}}
+                    <li><a href="/admin/users">Users</a></li>
+                    <li><a href="/admin/settings">Settings</a></li>
+                    {{end}}{{end}}
+                    <li><a href="/">View Site</a></li>
+                    <li><a href="/admin/logout">Logout</a></li>
+                </ul>
+            </nav>
+            {{if .User}}
+            <div class="user-info">
+                <p>Logged in as: <strong>{{.User.Username}}</strong></p>
+                <p>Role: {{.User.Role}}</p>
+            </div>
+            {{end}}
+        </aside>
+        <main class="admin-content">
+            {{template "content" .}}
+        </main>
+    </div>
+</body>
+</html>

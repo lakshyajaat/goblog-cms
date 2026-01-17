@@ -1,0 +1,33 @@
+{{define "content"}}
+<article class="post-full">
+    <header>
+        <h1>{{.Post.Title}}</h1>
+        <div class="post-meta">
+            {{if .Post.Author}}
+            <span class="author">By {{.Post.Author.FullName}}</span>
+            {{end}}
+            {{if .Post.PublishedAt}}
+            <span class="date">{{.Post.PublishedAt.Format "January 2, 2006"}}</span>
+            {{end}}
+            <span class="views">{{.Post.ViewCount}} views</span>
+        </div>
+    </header>
+
+    {{if .Post.FeaturedImage}}
+    <img src="{{.Post.FeaturedImage}}" alt="{{.Post.Title}}" class="featured-image">
+    {{end}}
+
+    <div class="post-content">
+        {{.Post.Content}}
+    </div>
+
+    {{if .Post.Tags}}
+    <div class="post-tags">
+        <strong>Tags:</strong>
+        {{range .Post.Tags}}
+        <a href="/tag/{{.Slug}}" class="tag">{{.Name}}</a>
+        {{end}}
+    </div>
+    {{end}}
+</article>
+{{end}}
